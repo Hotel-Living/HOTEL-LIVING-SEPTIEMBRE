@@ -1,0 +1,67 @@
+{
+  "heroSection": {
+    "revolutionHasCome": "THE PERFECT LIFE",
+    "liveInHotels": "LIVE IN HOTELS",
+    "boostYourLife": "Boost Your Life",
+    "slogans": {
+      "getRidOfChores": "FORGET HOUSEHOLD CHORES",
+      "selectHotelsByThemes": "CHOOSE THEMES AND HOTELS",
+      "boostSocialLife": "BOOST YOUR SOCIAL LIFE",
+      "meetLikeMinded": "MEET LIKE-MINDED PEOPLE"
+    }
+  },
+  "filters": {
+    "search": "Search"
+  },
+  "bubbleCounter": {
+    "home": "{{count}} people are exploring Hotel-Living right now!",
+    "hotel": "{{count}} people are browsing this hotel right now!"
+  },
+  "helpAssistant": {
+    "message": "Hi!\nI can help you?",
+    "mainMessage": "Speak or write your question to me.",
+    "inputLabel": "Type your message here...",
+    "avatars": {
+      "antonio": { 
+        "name": "Antonio", 
+        "description": "Retired",
+        "greeting": "Hello, I'm Antonio!\nRetired\nCan I help you?"
+      },
+      "luisa": { 
+        "name": "Luisa", 
+        "description": "Retired",
+        "greeting": "Hello, I'm Luisa!\nRetired\nCan I help you?"
+      },
+      "john": { 
+        "name": "John", 
+        "description": "Remote Worker",
+        "greeting": "Hello, I'm John!\nOnline worker\nCan I help you?"
+      },
+      "teresa": { 
+        "name": "Teresa", 
+        "description": "Travel Lover",
+        "greeting": "Hello, I'm Teresa!\nRetired\nCan I help you?"
+      },
+      "juan": { 
+        "name": "Juan", 
+        "description": "Ex-Landlord",
+        "greeting": "Hello, I'm Juan!\nEx-Airbnb\nCan I help you?"
+      },
+      "ion": { 
+        "name": "Ion", 
+        "description": "Former Renter",
+        "greeting": "Hello, I'm Ion!\nEx-renter\nCan I help you?"
+      },
+      "maria": { 
+        "name": "María", 
+        "description": "Suburban Resident",
+        "greeting": "Hello, I'm María!\nEx-commuter\nCan I help you?"
+      },
+      "martin": { 
+        "name": "Martin", 
+        "description": "Hotel Owner",
+        "greeting": "Hello, I'm Martin!\nHotelier\nCan I help you?"
+      }
+    }
+  }
+}

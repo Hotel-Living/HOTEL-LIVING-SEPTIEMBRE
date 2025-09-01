@@ -1,0 +1,16 @@
+{
+  "aboutUs": {
+    "title": "Sobre Nosotros",
+    "intro": {
+      "visible": "Hotel Living es una empresa norteamericana fundada en California por un equipo multidisciplinar con amplia experiencia en el sector hotelero.",
+      "readMore": "Leer más",
+      "readLess": "Leer menos",
+      "hidden": [
+        "Desde 2021, hemos estado desarrollando el modelo Hotel-Living para resolver múltiples desafíos de la sociedad moderna y la industria hotelera simultáneamente.",
+        "Este modelo no solo aborda la subutilización masiva de habitaciones de hotel en todo el mundo, sino que también elimina uno de los mayores problemas sociales de hoy: la soledad. Los modelos de vida tradicionales están obsoletos, basados en hogares familiares grandes que ya no existen, dejando a millones de personas aisladas en ubicaciones fijas mientras la vida moderna exige flexibilidad, movilidad y experiencias compartidas.",
+        "Hotel Living propone una transformación completa de la forma en que vivimos y viajamos, creando mejores estilos de vida para personas que desean más libertad y conexión social, mientras da a los hoteles una nueva oportunidad de utilizar plenamente sus recursos.",
+        "Hoy, lo que ves públicamente es solo el 20% del modelo completo. Con el tiempo, se desplegarán módulos y servicios completamente nuevos, nunca antes vistos en el sector, ofreciendo soluciones únicas tanto para huéspedes como para hoteles, con el objetivo de remodelar la industria global de alojamiento."
+      ]
+    }
+  }
+}

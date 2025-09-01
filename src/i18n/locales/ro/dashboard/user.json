@@ -1,0 +1,25 @@
+{
+  "userDashboard": {
+    "title": "TABLOU DE BORD UTILIZATOR",
+    "tabs": {
+      "dashboard": "Dashboard",
+      "bookings": "Bookings",
+      "experience": "Experience",
+      "getThreeNights": "Get Three Nights",
+      "becomeAmbassador": "Become Ambassador",
+      "history": "History",
+      "payments": "Payments",
+      "profile": "Profile",
+      "settings": "Settings",
+      "notifications": "Notifications"
+    },
+    "help": {
+      "needHelp": "Ai nevoie de ajutor?",
+      "supportDescription": "Echipa noastră de suport este disponibilă 24/7 pentru a vă asista cu orice întrebări.",
+      "contactSupport": "Contactează suportul"
+    },
+    "actions": {
+      "logOut": "Deconectare"
+    }
+  }
+}

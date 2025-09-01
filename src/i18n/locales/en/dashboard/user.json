@@ -1,0 +1,25 @@
+{
+  "userDashboard": {
+    "title": "USER DASHBOARD",
+    "tabs": {
+      "dashboard": "Dashboard",
+      "bookings": "Bookings", 
+      "experience": "Experience",
+      "getThreeNights": "Get Three Nights",
+      "becomeAmbassador": "Become Ambassador",
+      "history": "History",
+      "payments": "Payments",
+      "profile": "Profile",
+      "settings": "Settings",
+      "notifications": "Notifications"
+    },
+    "help": {
+      "needHelp": "Need Help?",
+      "supportDescription": "Our support team is available 24/7 to assist you with any questions.",
+      "contactSupport": "Contact Support"
+    },
+    "actions": {
+      "logOut": "Log Out"
+    }
+  }
+}

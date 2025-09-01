@@ -1,0 +1,12 @@
+{
+  "highDemandCountry": "Alta demanda para {{country}}, pero aún no tenemos hoteles disponibles.",
+  "highDemandSearch": "Alta demanda para esta búsqueda, pero aún no tenemos hoteles disponibles.",
+  "noResults": {
+    "withCountry": "¡Gran oportunidad!<br><br>Tenemos alta demanda para {{country}}, pero... ¡aún no hemos incorporado hoteles allí!<br><br>Si lo deseas, ¡aún puedes ser parte de nuestra expansión!<br><br>¡Los hoteles de tu ciudad o región te lo agradecerán!<br><br>💵 <a href=\"https://www.hotel-living.com/agentes\" target=\"_blank\">Házte Promotor Hotel-Living</a> (¡Obtén excelentes beneficios mensuales pasivos!)<br>🏆 <a href=\"https://www.hotel-living.com/ambassador\" target=\"_blank\">Conviértete en Embajador Hotel-Living</a>",
+    "generic": "¡Gran oportunidad!<br><br>Tenemos alta demanda para su criterio de búsqueda, pero... ¡aún no hemos incorporado hoteles allí!<br><br>Si lo deseas, ¡aún puedes ser parte de nuestra expansión!<br><br>¡Los hoteles de tu ciudad o región te lo agradecerán!<br><br>💵 <a href=\"https://www.hotel-living.com/agentes\" target=\"_blank\">Házte Promotor Hotel-Living</a> (¡Obtén excelentes beneficios mensuales pasivos!)<br>🏆 <a href=\"https://www.hotel-living.com/ambassador\" target=\"_blank\">Conviértete en Embajador Hotel-Living</a>",
+    "promoterLink": "Promotor Hotel-Living local y gana beneficios mensuales pasivos",
+    "benefits": "",
+    "or": "o conviértete en un",
+    "ambassadorLink": "Embajador Hotel-Living"
+  }
+}

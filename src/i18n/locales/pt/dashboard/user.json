@@ -1,0 +1,25 @@
+{
+  "userDashboard": {
+    "title": "PAINEL DO USUÁRIO",
+    "tabs": {
+      "dashboard": "Dashboard",
+      "bookings": "Bookings",
+      "experience": "Experience",
+      "getThreeNights": "Get Three Nights",
+      "becomeAmbassador": "Become Ambassador",
+      "history": "History",
+      "payments": "Payments",
+      "profile": "Profile",
+      "settings": "Settings",
+      "notifications": "Notifications"
+    },
+    "help": {
+      "needHelp": "Precisa de ajuda?",
+      "supportDescription": "Nossa equipe de suporte está disponível 24/7 para ajudá-lo com quaisquer dúvidas.",
+      "contactSupport": "Contatar suporte"
+    },
+    "actions": {
+      "logOut": "Sair"
+    }
+  }
+}

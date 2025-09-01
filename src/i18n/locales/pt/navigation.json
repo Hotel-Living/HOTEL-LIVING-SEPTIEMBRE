@@ -1,0 +1,109 @@
+
+{
+  "navigation": {
+    "home": "Início",
+    "hotels": "Hotéis",
+    "dashboard": "Painel de controle",
+    "login": "Entrar",
+    "logout": "Sair",
+    "signup": "Juntar-se",
+    "profile": "Perfil",
+    "settings": "Configurações",
+    "bookings": "Reservas",
+    "admin": "Administrador",
+    "language": "Idioma",
+    "help": "Ajuda",
+    "faq": "Vantagens",
+    "contact": "Contato",
+    "videos": "Vídeos",
+    "ourLeaders": "Nossos líderes",
+    "featuredHotels": "Hotéis em destaque",
+    "affinityStays": "Estadias por afinidades",
+    "register": "Registrar",
+    "aboutUs": "Sobre nós",
+    "press": "Imprensa",
+    "dashboards": {
+      "admin": "Painel de Admin",
+      "hotel": "Painel de Hotel", 
+      "association": "Painel de Associação",
+      "promoter": "Painel de Promotor",
+      "agent": "Painel de Agente",
+      "user": "Painel de Usuário",
+      "groupLeader": "Líder de Grupo"
+    },
+    "menuRoles": {
+      "user": "Usuário",
+      "hotel": "Hotel",
+      "groupLeader": "Líder de Grupo",
+      "promoterLocal": "Promotor Local",
+      "association": "Associação"
+    }
+  },
+  "panelLabels": {
+    "user": "Panel – Utilizador",
+    "hotel": "Panel – Hotel",
+    "admin": "Panel – Admin",
+    "association": "Dashboard – Associação",
+    "promoter": "Panel – Promotor"
+  },
+  "mainNavigationContent": {
+    "faq": {
+      "line1": "UM MUNDO",
+      "line2": "DE VANTAGENS",
+      "mobile": "UM MUNDO DE VANTAGENS"
+    },
+    "affinityStays": {
+      "line1": "AFINIDADES",
+      "line2": "HOTEL-LIVING™?",
+      "mobile": "AFINIDADES HOTEL-LIVING™?"
+    },
+    "videos": {
+      "line1": "VÍDEOS",
+      "line2": "E IMPRENSA",
+      "mobile": "VÍDEOS E IMPRENSA"
+    },
+    "ambassador": {
+      "line1": "CRESÇA",
+      "line2": "CONOSCO!",
+      "mobile": "CRESÇA CONOSCO!"
+    },
+    "frequentQuestions": {
+      "line1": "PERGUNTAS",
+      "line2": "FREQUENTES",
+      "mobile": "PERGUNTAS FREQUENTES"
+    },
+    "signup": {
+      "line1": "ABRIR",
+      "line2": "CONTA",
+      "mobile": "ABRIR CONTA"
+    },
+    "login": {
+      "line1": "ENTRAR",
+      "line2": "",
+      "mobile": "ENTRAR"
+    },
+    "hotel": {
+      "line1": "HOTEL?",
+      "line2": "",
+      "mobile": "HOTEL?"
+    },
+    "featuredHotels": "DESTACADOS",
+    "hotelDashboard": "PANEL HOTEL",
+    "adminDashboard": "PANEL ADMINISTRADOR",
+    "logout": "Sair",
+    "myAccount": "MINHA CONTA",
+    "press": {
+      "line1": "IMPRENSA",
+      "line2": "",
+      "mobile": "IMPRENSA"
+    },
+    "growWithUs": {
+      "ambassador": "Embaixador",
+      "localPromoter": "Promotor Local"
+    },
+    "videosAndPress": {
+      "videos": "Vídeos",
+      "press": "Imprensa"
+    }
+  }
+}

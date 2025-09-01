@@ -1,0 +1,67 @@
+{
+  "heroSection": {
+    "revolutionHasCome": "LA VIDA PERFECTA",
+    "liveInHotels": "VIVE EN HOTELES",
+    "boostYourLife": "La vida de verdad",
+    "slogans": {
+      "getRidOfChores": "OLVÍDATE DE LAS TAREAS DOMÉSTICAS",
+      "selectHotelsByThemes": "ELIGE TEMAS Y HOTELES",
+      "boostSocialLife": "POTENCIA TU VIDA SOCIAL",
+      "meetLikeMinded": "CONOCE PERSONAS AFINES"
+    }
+  },
+  "filters": {
+    "search": "Buscar"
+  },
+  "bubbleCounter": {
+    "home": "¡{{count}} personas están explorando Hotel-Living ahora mismo!",
+    "hotel": "¡{{count}} personas están viendo este hotel ahora mismo!"
+  },
+  "helpAssistant": {
+    "message": "¡Hola!\nPuedo ayudarte?",
+    "mainMessage": "Háblame o escríbeme tu pregunta.",
+    "inputLabel": "Escribe tu mensaje aquí...",
+    "avatars": {
+      "antonio": { 
+        "name": "Antonio", 
+        "description": "Jubilado",
+        "greeting": "¡Hola, soy Antonio!\nJubilado\n¿Te puedo ayudar?"
+      },
+      "luisa": { 
+        "name": "Luisa", 
+        "description": "Jubilada",
+        "greeting": "¡Hola, soy Luisa!\nJubilada\n¿Te puedo ayudar?"
+      },
+      "john": { 
+        "name": "John", 
+        "description": "Trabajador Remoto",
+        "greeting": "¡Hola, soy John!\nTrabajo online\n¿Te puedo ayudar?"
+      },
+      "teresa": { 
+        "name": "Teresa", 
+        "description": "Amante de Viajes",
+        "greeting": "¡Hola!\n¡Soy Teresa!\n¿Te puedo ayudar?"
+      },
+      "juan": { 
+        "name": "Juan", 
+        "description": "Ex-Propietario",
+        "greeting": "¡Hola, soy Juan!\n¡Adiós apartamentos turísticos!\n¿Te puedo ayudar?"
+      },
+      "ion": { 
+        "name": "Ion", 
+        "description": "Ex-Inquilino",
+        "greeting": "¡Hola, soy Ion!\nYa no vivo de alquiler\n¿Te puedo ayudar?"
+      },
+      "maria": { 
+        "name": "María", 
+        "description": "Residente Suburbano",
+        "greeting": "¡Hola, soy María!\n¡Ya no vivo afuera de la ciudad!\n¿Te puedo ayudar?"
+      },
+      "martin": { 
+        "name": "Martin", 
+        "description": "Dueño de Hotel",
+        "greeting": "¡Hola, soy Martín!\nHotelero\n¿Te puedo ayudar?"
+      }
+    }
+  }
+}

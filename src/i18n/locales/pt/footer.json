@@ -1,0 +1,26 @@
+
+{
+  "footer": {
+    "sections": {
+      "aboutUs": "SOBRE NÓS",
+      "legal": "LEGAL"
+    },
+    "links": {
+      "ourTeam": "NOSSA EQUIPE",
+      "ourValues": "NOSSOS VALORES",
+      "ourServices": "NOSSOS SERVIÇOS",
+      "customerService": "ATENDIMENTO AO CLIENTE", 
+      "contact": "CONTATO",
+      "intellectualProperty": "PROPRIEDADE INTELECTUAL",
+      "terms": "TERMOS E CONDIÇÕES",
+      "privacy": "PRIVACIDADE E COOKIES"
+    },
+    "buttons": {
+      "register": "Cadastrar-se",
+      "signIn": "Entrar",
+      "hotel": "HOTEL?"
+    },
+    "copyright": "© 2025 Hotel-Living.com. Todos os direitos reservados. Esta é uma versão Beta, sujeita a atualizações contínuas.",
+    "disclaimer": "Algumas propriedades podem ser exemplos utilizados para demonstrar a funcionalidade do Hotel Living."
+  }
+}

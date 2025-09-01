@@ -1,0 +1,568 @@
+import React, { useState } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { Button } from "@/components/ui/button";
+import { CostItemsTab } from "./rates-calculator/CostItemsTab";
+import { DefaultCostsTab } from "./rates-calculator/DefaultCostsTab";
+import { RatesCalculatorTab } from "./rates-calculator/RatesCalculatorTab";
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
+import { ModelRatesTabs } from "./rates-calculator/ModelRatesTabs";
+import { useTranslation } from "@/hooks/useTranslation";
+import { useToast } from "@/hooks/use-toast";
+import { Loader2 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+export const RatesCalculatorContent: React.FC = () => {
+  const {
+    t,
+    language
+  } = useTranslation("dashboard");
+  const { toast } = useToast();
+  const [mainMenuExpanded, setMainMenuExpanded] = useState(true);
+  const [mainTab, setMainTab] = useState<string>("costs-profits");
+  const [costsSubTab, setCostsSubTab] = useState<string>("");
+  const [profitsSubTab, setProfitsSubTab] = useState<string>("");
+  const [modelExpanded, setModelExpanded] = useState(false);
+  const [costsExpanded, setCostsExpanded] = useState(false);
+  const [isDownloading, setIsDownloading] = useState(false);
+
+  // New: States for the two submenus in the "BUILD YOUR OWN MODEL & RATES" section
+  const [tipsExpanded, setTipsExpanded] = useState(false);
+  const [downloadExpanded, setDownloadExpanded] = useState(false);
+
+  // New: Which TIPS submenu (if any) is open
+  const [openTipsSubmenu, setOpenTipsSubmenu] = useState<string | null>(null);
+
+  // State for Maximum Prices star rating selection
+  const [selectedStarRating, setSelectedStarRating] = useState<string>("3stars");
+
+  // Handler to open/close TIPS submenus (only one open at a time in expanded view)
+  const handleTipsSubmenuToggle = (submenuKey: string) => {
+    setOpenTipsSubmenu(prev => prev === submenuKey ? null : submenuKey);
+  };
+
+  // For the Build Model section tabs
+  const [modelTab, setModelTab] = useState<string>("read-this"); // default
+
+  // Handle Excel calculator download based on language
+  const handleExcelDownload = async () => {
+    if (isDownloading) return;
+    
+    setIsDownloading(true);
+    
+    try {
+      const fileName = language === 'es' 
+        ? 'CALCULADORA HOTEL-LIVING.xlsm'
+        : 'HOTEL-LIVING CALCULATOR ENGLISH.xlsm';
+      
+      console.log('=== EXCEL DOWNLOAD DEBUG ===');
+      console.log('Language:', language);
+      console.log('Filename:', fileName);
+      
+      // Use Supabase Storage to get the file
+      const { data, error } = await supabase.storage
+        .from('excel-calculators')
+        .download(fileName);
+        
+      console.log('Supabase storage response:', { data, error });
+      
+      if (error) {
+        console.error('Supabase storage error:', error);
+        throw new Error(`File not found in storage: ${error.message}`);
+      }
+      
+      if (!data) {
+        throw new Error('No file data received from storage');
+      }
+      
+      console.log('File downloaded from storage:', { type: data.type, size: data.size });
+      
+      // Create download URL and trigger download
+      const downloadUrl = URL.createObjectURL(data);
+      console.log('Download URL created:', downloadUrl);
+      
+      const link = document.createElement('a');
+      link.href = downloadUrl;
+      link.download = fileName;
+      document.body.appendChild(link);
+      console.log('Download link created and clicked');
+      link.click();
+      document.body.removeChild(link);
+      
+      // Clean up the URL object
+      URL.revokeObjectURL(downloadUrl);
+      console.log('Download completed successfully');
+      
+      toast({
+        title: "Download Started",
+        description: `${fileName} is being downloaded`,
+        variant: "success"
+      });
+      
+    } catch (error) {
+      console.error('=== DOWNLOAD ERROR ===');
+      console.error('Error details:', error);
+      console.error('Error message:', error.message);
+      
+      toast({
+        title: "Download Failed",
+        description: `Could not download the Excel calculator. Please try again.`,
+        variant: "destructive"
+      });
+    } finally {
+      setIsDownloading(false);
+    }
+  };
+
+  // Single-click to toggle top-level main menu
+  const handleHeaderClick = () => {
+    setMainMenuExpanded(prev => {
+      if (prev) {
+        setMainTab("");
+        setCostsExpanded(false);
+        setModelExpanded(false);
+        setCostsSubTab("");
+        setProfitsSubTab("");
+        // Also collapse submenus in model section if open
+        setTipsExpanded(false);
+        setDownloadExpanded(false);
+      }
+      return !prev;
+    });
+  };
+
+  // Single-click to toggle COSTS & PROFITS menu
+  const handleCostsMainTabClick = () => {
+    setCostsExpanded(prev => {
+      if (prev) {
+        setMainTab("");
+        setCostsSubTab("");
+        setProfitsSubTab("");
+      } else {
+        setMainTab("costs-profits");
+        setModelExpanded(false);
+        setCostsSubTab("");
+        setProfitsSubTab("");
+        // Model submenus stay collapsed
+      }
+      return !prev;
+    });
+  };
+
+  // Single-click to toggle BUILD YOUR OWN MODEL & RATES menu
+  const handleModelTabClick = () => {
+    setModelExpanded(prev => {
+      if (prev) {
+        setMainTab("");
+        // Also collapse submenus
+        setTipsExpanded(false);
+        setDownloadExpanded(false);
+      } else {
+        setMainTab("model-rates-calculator");
+        setCostsExpanded(false);
+        setCostsSubTab("");
+        setProfitsSubTab("");
+        // Model submenus start collapsed
+        setTipsExpanded(false);
+        setDownloadExpanded(false);
+      }
+      return !prev;
+    });
+  };
+
+  // COSTS/PROFITS submenu behavior
+  const handleCostsSubTabClick = () => {
+    setCostsSubTab(prev => prev === "costs" ? "" : "costs");
+    setProfitsSubTab(""); // Close profits menu if opening costs
+  };
+  const handleProfitsSubTabClick = () => {
+    setCostsSubTab(prev => prev === "profits" ? "" : "profits");
+    setProfitsSubTab(""); // Reset 3/4/5-star submenu on open/close
+  };
+
+  // 3/4/5-star submenu
+  const handleProfitsStarTabClick = (star: string) => {
+    setProfitsSubTab(prev => prev === star ? "" : star);
+  };
+
+  // Handlers for new submenus (single click toggles)
+  const handleTipsClick = () => {
+    setTipsExpanded(prev => !prev);
+    if (!tipsExpanded) setDownloadExpanded(false);
+  };
+  const handleDownloadClick = () => {
+    setDownloadExpanded(prev => !prev);
+    if (!downloadExpanded) setTipsExpanded(false);
+  };
+
+  // Handlers for new tabs
+  const handleMaximumPricesClick = () => {
+    setMainTab("maximum-prices");
+    setCostsExpanded(false);
+    setModelExpanded(false);
+    setCostsSubTab("");
+    setProfitsSubTab("");
+    setTipsExpanded(false);
+    setDownloadExpanded(false);
+  };
+
+  const handleDownloadCalculatorClick = () => {
+    setMainTab("download-calculator");
+    setCostsExpanded(false);
+    setModelExpanded(false);
+    setCostsSubTab("");
+    setProfitsSubTab("");
+    setTipsExpanded(false);
+    setDownloadExpanded(false);
+  };
+  return <div className="space-y-6">
+      {/* Header MENU */}
+      <div className="glass-card rounded-lg p-6 text-white border-fuchsia-500/20 bg-[#68178D] cursor-pointer" onClick={handleHeaderClick}>
+        <h2 className="text-xl font-bold text-center">
+          {t('general.standardEconomicModel')}
+        </h2>
+      </div>
+
+      {mainMenuExpanded && <Tabs value={mainTab} onValueChange={() => {}} className="w-full">
+          <TabsList className="grid w-full grid-cols-4 mb-8 bg-[#460F54]/30 backdrop-blur-sm h-16 p-2">
+            <TabsTrigger value="costs-profits" className={`py-4 px-6 data-[state=active]:bg-gradient-to-br data-[state=active]:from-cyan-400 data-[state=active]:via-blue-500 data-[state=active]:to-purple-600 data-[state=active]:text-white data-[state=active]:shadow-lg bg-[#8017B0] text-white hover:bg-[#8017B0]/80 transition-all duration-300 font-bold text-sm cursor-pointer ${costsExpanded ? "border border-white/40" : ""}`} onClick={handleCostsMainTabClick} aria-pressed={costsExpanded}>
+              <div className="flex flex-col items-center text-center leading-tight">
+                <span className="text-xs font-bold mb-1">1</span>
+                {t('general.costsAndProfits').split('\n').map((line, index) => (
+                  <span key={index} className="block">{line}</span>
+                ))}
+              </div>
+            </TabsTrigger>
+            <TabsTrigger value="model-rates-calculator" className={`py-4 px-6 data-[state=active]:bg-gradient-to-br data-[state=active]:from-cyan-400 data-[state=active]:via-blue-500 data-[state=active]:to-purple-600 data-[state=active]:text-white data-[state=active]:shadow-lg bg-[#8017B0] text-white hover:bg-[#8017B0]/80 transition-all duration-300 font-bold text-sm cursor-pointer ${modelExpanded ? "border border-white/40" : ""}`} onClick={handleModelTabClick} aria-pressed={modelExpanded}>
+              <div className="flex flex-col items-center text-center leading-tight">
+                <span className="text-xs font-bold mb-1">2</span>
+                {t('general.buildOwnModel').split('\n').map((line, index) => (
+                  <span key={index} className="block">{line}</span>
+                ))}
+              </div>
+            </TabsTrigger>
+            <TabsTrigger value="maximum-prices" className={`py-4 px-6 data-[state=active]:bg-gradient-to-br data-[state=active]:from-cyan-400 data-[state=active]:via-blue-500 data-[state=active]:to-purple-600 data-[state=active]:text-white data-[state=active]:shadow-lg bg-[#8017B0] text-white hover:bg-[#8017B0]/80 transition-all duration-300 font-bold text-sm cursor-pointer`} onClick={handleMaximumPricesClick}>
+              <div className="flex flex-col items-center text-center leading-tight">
+                <span className="text-xs font-bold mb-1">3</span>
+                {t('general.maximumPrices').split('\n').map((line, index) => (
+                  <span key={index} className="block">{line}</span>
+                ))}
+              </div>
+            </TabsTrigger>
+            <TabsTrigger value="download-calculator" className={`py-4 px-6 data-[state=active]:bg-gradient-to-br data-[state=active]:from-cyan-400 data-[state=active]:via-blue-500 data-[state=active]:to-purple-600 data-[state=active]:text-white data-[state=active]:shadow-lg bg-[#8017B0] text-white hover:bg-[#8017B0]/80 transition-all duration-300 font-bold text-sm cursor-pointer`} onClick={handleDownloadCalculatorClick}>
+              <div className="flex flex-col items-center text-center leading-tight">
+                <span className="text-xs font-bold mb-1">4</span>
+                {t('general.downloadCalculator').split('\n').map((line, index) => (
+                  <span key={index} className="block">{line}</span>
+                ))}
+              </div>
+            </TabsTrigger>
+          </TabsList>
+
+          {/* COSTS & PROFITS Section */}
+          {mainTab === "costs-profits" && <TabsContent value="costs-profits" className="mt-8">
+              <div className="relative text-white/90 text-sm text-center px-4 mb-6">
+                <div className="absolute inset-0 bg-blue-500/20 rounded-lg blur-xl opacity-60"></div>
+                <div className="relative bg-gradient-to-br from-blue-900/30 to-purple-900/30 backdrop-blur-sm border border-blue-400/20 rounded-lg p-4">
+                  <p>
+                    {t('ratesCalculator.disclaimer')}
+                  </p>
+                </div>
+              </div>
+              <Tabs value={costsSubTab} onValueChange={() => {}} className="w-full">
+                <TabsList className="grid w-full grid-cols-2 mb-6 bg-[#5A0080] backdrop-blur-lg border border-blue-400/20 rounded-xl h-14 p-2 shadow-lg">
+                  <TabsTrigger value="costs" className={`py-3 px-4 rounded-lg data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-500/80 data-[state=active]:to-purple-500/80 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=active]:border data-[state=active]:border-blue-300/30 bg-transparent text-white/70 hover:text-white hover:bg-blue-500/20 transition-all duration-300 font-medium text-base cursor-pointer ${costsSubTab === "costs" ? "border border-white/40" : ""}`} onClick={handleCostsSubTabClick} aria-pressed={costsSubTab === "costs"}>
+                    {t('general.costs')}
+                  </TabsTrigger>
+                  <TabsTrigger value="profits" className={`py-3 px-4 rounded-lg data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-500/80 data-[state=active]:to-purple-500/80 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=active]:border data-[state=active]:border-blue-300/30 bg-transparent text-white/70 hover:text-white hover:bg-blue-500/20 transition-all duration-300 font-medium text-base cursor-pointer ${costsSubTab === "profits" ? "border border-white/40" : ""}`} onClick={handleProfitsSubTabClick} aria-pressed={costsSubTab === "profits"}>
+                    {t('general.profits')}
+                  </TabsTrigger>
+                </TabsList>
+                {/* COSTS TAB CONTENT */}
+                {costsSubTab === "costs" && <TabsContent value="costs">
+                    <CostItemsTab />
+                  </TabsContent>}
+                {/* PROFITS SUBMENU */}
+                {costsSubTab === "profits" && <TabsContent value="profits">
+                    <Tabs value={profitsSubTab} onValueChange={() => {}} className="w-full">
+                      <TabsList className="grid w-full grid-cols-3 mb-6 bg-[#5A0080] backdrop-blur-lg border border-blue-400/20 rounded-xl h-14 p-2 shadow-lg">
+                        {["3-star", "4-star", "5-star"].map(star => <TabsTrigger key={star} value={star} className={`py-3 px-4 rounded-lg data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-500/80 data-[state=active]:to-purple-500/80 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=active]:border data-[state=active]:border-blue-300/30 bg-transparent text-white/70 hover:text-white hover:bg-blue-500/20 transition-all duration-300 font-medium text-sm ${profitsSubTab === star ? "border border-white/40" : ""}`} onClick={() => handleProfitsStarTabClick(star)} aria-pressed={profitsSubTab === star}>
+                            {star.replace('-', ' ').toUpperCase()} HOTEL
+                          </TabsTrigger>)}
+                      </TabsList>
+                      <TabsContent value="3-star">
+                        {profitsSubTab === "3-star" && <div className="glass-card rounded-lg p-8 text-white/80 border-blue-500/20 bg-gradient-to-br from-blue-900/40 to-purple-900/40 backdrop-blur-sm font-extrabold">
+                            <img alt="3 Star Hotel Profit Model" className="w-full h-auto rounded-lg shadow-lg border border-purple-400/20" src={language === 'es' ? "/lovable-uploads/b64eac94-2ddd-4f00-8657-8f381756e1bb.png" : "/lovable-uploads/6112280a-824f-4699-84f9-1f6bbfdea1ec.png"} />
+                          </div>}
+                      </TabsContent>
+                      <TabsContent value="4-star">
+                        {profitsSubTab === "4-star" && <div className="glass-card rounded-lg p-8 text-white/80 border-blue-500/20 bg-gradient-to-br from-blue-900/40 to-purple-900/40 backdrop-blur-sm">
+                            <img alt="4 Star Hotel Profit Model" className="w-full h-auto rounded-lg shadow-lg border border-purple-400/20" src={language === 'es' ? "/lovable-uploads/bcea7be4-13f1-45cb-b513-02472f35cf58.png" : "/lovable-uploads/4b2c860c-d9d6-4be0-ac31-20f74f5292ea.png"} />
+                          </div>}
+                      </TabsContent>
+                      <TabsContent value="5-star">
+                        {profitsSubTab === "5-star" && <div className="glass-card rounded-lg p-8 text-white/80 border-blue-500/20 bg-gradient-to-br from-blue-900/40 to-purple-900/40 backdrop-blur-sm">
+                            <img alt="5 Star Hotel Profit Model" className="w-full h-auto rounded-lg shadow-lg border border-purple-400/20" src={language === 'es' ? "/lovable-uploads/a0548794-440c-474f-bf40-47c084049197.png" : "/lovable-uploads/bf5eb578-eabb-4ba4-89aa-0aa672f78584.png"} />
+                          </div>}
+                      </TabsContent>
+                    </Tabs>
+                  </TabsContent>}
+              </Tabs>
+            </TabsContent>}
+
+          {/* BUILD YOUR OWN MODEL & RATES Section */}
+          {mainTab === "model-rates-calculator" && <TabsContent value="model-rates-calculator" className="mt-8">
+              <div className="mb-8">
+                {/* This space is for any future content that should appear above the accordion */}
+              </div>
+              
+              {/* Strategic Guidelines Accordion - positioned below */}
+              <div className="mt-12">
+                <Accordion type="single" collapsible className="w-full space-y-3">
+                  {Array.from({ length: 8 }, (_, index) => {
+                    const sectionKey = `section${index + 1}`;
+                    return (
+                      <AccordionItem 
+                        key={sectionKey} 
+                        value={sectionKey}
+                        className="border-2 border-fuchsia-400/40 rounded-xl bg-gradient-to-r from-purple-900/50 to-fuchsia-900/50 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:border-fuchsia-300/60"
+                      >
+                        <AccordionTrigger className="px-6 py-4 text-left hover:no-underline">
+                          <span className="text-white font-bold text-[0.7rem] uppercase tracking-wide leading-tight">
+                            {index + 1}. {t(`ratesCalculator.strategicGuidelines.${sectionKey}.title`)}
+                          </span>
+                        </AccordionTrigger>
+                        <AccordionContent className="px-6 pb-6 pt-2">
+                          <div className="text-white/95 text-[0.6125rem] leading-relaxed font-medium">
+                            {t(`ratesCalculator.strategicGuidelines.${sectionKey}.content`)}
+                          </div>
+                        </AccordionContent>
+                      </AccordionItem>
+                    );
+                  })}
+                </Accordion>
+              </div>
+            </TabsContent>}
+
+          {/* MAXIMUM PRICES Section */}
+          {mainTab === "maximum-prices" && <TabsContent value="maximum-prices">
+              <div className="space-y-8">
+                {/* Explanatory Text Block */}
+                <div className="glass-card rounded-lg p-8 text-white/90 border-blue-500/20 bg-gradient-to-br from-blue-900/40 to-purple-900/40 backdrop-blur-sm">
+                  <div className="space-y-6 text-[0.875rem] leading-relaxed">
+                    <p className="font-medium">
+                      {t('general.maximumPricesText.paragraph1')}
+                    </p>
+                    <p className="font-medium">
+                      {t('general.maximumPricesText.paragraph2')}
+                    </p>
+                    <p className="font-medium">
+                      {t('general.maximumPricesText.paragraph3')}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Star Rating Selection */}
+                <div className="glass-card rounded-lg p-6 text-white/80 border-blue-500/20 bg-gradient-to-br from-blue-900/40 to-purple-900/40 backdrop-blur-sm">
+                  <Tabs value={selectedStarRating} onValueChange={setSelectedStarRating} className="w-full">
+                    <TabsList className="grid w-full grid-cols-3 mb-8 bg-[#5A0080] backdrop-blur-lg border border-blue-400/20 rounded-xl h-14 p-2 shadow-lg">
+                      <TabsTrigger 
+                        value="3stars" 
+                        className="py-3 px-4 rounded-lg data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-500/80 data-[state=active]:to-purple-500/80 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=active]:border data-[state=active]:border-blue-300/30 bg-transparent text-white/70 hover:text-white hover:bg-blue-500/20 transition-all duration-300 font-medium text-[0.7rem]"
+                      >
+                        {t('general.hotelStars.3stars').toUpperCase()}
+                      </TabsTrigger>
+                      <TabsTrigger 
+                        value="4stars" 
+                        className="py-3 px-4 rounded-lg data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-500/80 data-[state=active]:to-purple-500/80 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=active]:border data-[state=active]:border-blue-300/30 bg-transparent text-white/70 hover:text-white hover:bg-blue-500/20 transition-all duration-300 font-medium text-[0.7rem]"
+                      >
+                        {t('general.hotelStars.4stars').toUpperCase()}
+                      </TabsTrigger>
+                      <TabsTrigger 
+                        value="5stars" 
+                        className="py-3 px-4 rounded-lg data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-500/80 data-[state=active]:to-purple-500/80 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=active]:border data-[state=active]:border-blue-300/30 bg-transparent text-white/70 hover:text-white hover:bg-blue-500/20 transition-all duration-300 font-medium text-[0.7rem]"
+                      >
+                        {t('general.hotelStars.5stars').toUpperCase()}
+                      </TabsTrigger>
+                    </TabsList>
+
+                    {/* Price Tables */}
+                    <TabsContent value="3stars">
+                      <div className="overflow-x-auto">
+                        <table className="w-full border-collapse border-2 border-blue-400/40 rounded-lg overflow-hidden shadow-xl">
+                          <thead>
+                            <tr className="bg-gradient-to-r from-blue-600/80 to-purple-600/80">
+                              <th className="border border-blue-300/30 p-4 text-white font-bold text-center text-[0.7rem]">
+                                {t('general.priceTable.durationColumn')}
+                              </th>
+                              <th className="border border-blue-300/30 p-3 text-white font-bold text-center text-[0.7rem]" colSpan={2}>
+                                HOTEL 3 {language === 'es' ? 'ESTRELLAS' : language === 'pt' ? 'ESTRELAS' : language === 'ro' ? 'STELE' : 'STARS'}<br/>
+                                {t('general.priceTable.hotelMaxRates')}
+                              </th>
+                            </tr>
+                            <tr className="bg-gradient-to-r from-blue-500/60 to-purple-500/60">
+                              <th className="border border-blue-300/30 p-3 text-white font-bold text-center text-[0.7rem]"></th>
+                              <th className="border border-blue-300/30 p-3 text-white font-bold text-center text-[0.7rem]">
+                                {t('general.priceTable.doubleRoomColumn')}
+                              </th>
+                              <th className="border border-blue-300/30 p-3 text-white font-bold text-center text-[0.7rem]">
+                                {t('general.priceTable.singleRoomColumn')}
+                              </th>
+                            </tr>
+                          </thead>
+                          <tbody className="bg-white/10 backdrop-blur-sm text-[0.7rem]">
+                            <tr>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">29 {language === 'es' ? 'días' : language === 'pt' ? 'dias' : language === 'ro' ? 'zile' : 'days'}</td>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">$2,000</td>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">$1,500</td>
+                            </tr>
+                            <tr>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">22 {language === 'es' ? 'días' : language === 'pt' ? 'dias' : language === 'ro' ? 'zile' : 'days'}</td>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">$1,600</td>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">$1,200</td>
+                            </tr>
+                            <tr>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">15 {language === 'es' ? 'días' : language === 'pt' ? 'dias' : language === 'ro' ? 'zile' : 'days'}</td>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">$1,100</td>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">$850</td>
+                            </tr>
+                            <tr>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">8 {language === 'es' ? 'días' : language === 'pt' ? 'dias' : language === 'ro' ? 'zile' : 'days'}</td>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">$600</td>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">$450</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </TabsContent>
+
+                    <TabsContent value="4stars">
+                      <div className="overflow-x-auto">
+                        <table className="w-full border-collapse border-2 border-blue-400/40 rounded-lg overflow-hidden shadow-xl">
+                          <thead>
+                            <tr className="bg-gradient-to-r from-blue-600/80 to-purple-600/80">
+                              <th className="border border-blue-300/30 p-4 text-white font-bold text-center text-[0.7rem]">
+                                {t('general.priceTable.durationColumn')}
+                              </th>
+                              <th className="border border-blue-300/30 p-3 text-white font-bold text-center text-[0.7rem]" colSpan={2}>
+                                HOTEL 4 {language === 'es' ? 'ESTRELLAS' : language === 'pt' ? 'ESTRELAS' : language === 'ro' ? 'STELE' : 'STARS'}<br/>
+                                {t('general.priceTable.hotelMaxRates')}
+                              </th>
+                            </tr>
+                            <tr className="bg-gradient-to-r from-blue-500/60 to-purple-500/60">
+                              <th className="border border-blue-300/30 p-3 text-white font-bold text-center text-[0.7rem]"></th>
+                              <th className="border border-blue-300/30 p-3 text-white font-bold text-center text-[0.7rem]">
+                                {t('general.priceTable.doubleRoomColumn')}
+                              </th>
+                              <th className="border border-blue-300/30 p-3 text-white font-bold text-center text-[0.7rem]">
+                                {t('general.priceTable.singleRoomColumn')}
+                              </th>
+                            </tr>
+                          </thead>
+                          <tbody className="bg-white/10 backdrop-blur-sm text-[0.7rem]">
+                            <tr>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">29 {language === 'es' ? 'días' : language === 'pt' ? 'dias' : language === 'ro' ? 'zile' : 'days'}</td>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">$2,750</td>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">$2,050</td>
+                            </tr>
+                            <tr>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">22 {language === 'es' ? 'días' : language === 'pt' ? 'dias' : language === 'ro' ? 'zile' : 'days'}</td>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">$2,200</td>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">$1,650</td>
+                            </tr>
+                            <tr>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">15 {language === 'es' ? 'días' : language === 'pt' ? 'dias' : language === 'ro' ? 'zile' : 'days'}</td>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">$1,600</td>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">$1,150</td>
+                            </tr>
+                            <tr>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">8 {language === 'es' ? 'días' : language === 'pt' ? 'dias' : language === 'ro' ? 'zile' : 'days'}</td>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">$850</td>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">$600</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </TabsContent>
+
+                    <TabsContent value="5stars">
+                      <div className="overflow-x-auto">
+                        <table className="w-full border-collapse border-2 border-blue-400/40 rounded-lg overflow-hidden shadow-xl">
+                          <thead>
+                            <tr className="bg-gradient-to-r from-blue-600/80 to-purple-600/80">
+                              <th className="border border-blue-300/30 p-4 text-white font-bold text-center text-[0.7rem]">
+                                {t('general.priceTable.durationColumn')}
+                              </th>
+                              <th className="border border-blue-300/30 p-3 text-white font-bold text-center text-[0.7rem]" colSpan={2}>
+                                HOTEL 5 {language === 'es' ? 'ESTRELLAS' : language === 'pt' ? 'ESTRELAS' : language === 'ro' ? 'STELE' : 'STARS'}<br/>
+                                {t('general.priceTable.hotelMaxRates')}
+                              </th>
+                            </tr>
+                            <tr className="bg-gradient-to-r from-blue-500/60 to-purple-500/60">
+                              <th className="border border-blue-300/30 p-3 text-white font-bold text-center text-[0.7rem]"></th>
+                              <th className="border border-blue-300/30 p-3 text-white font-bold text-center text-[0.7rem]">
+                                {t('general.priceTable.doubleRoomColumn')}
+                              </th>
+                              <th className="border border-blue-300/30 p-3 text-white font-bold text-center text-[0.7rem]">
+                                {t('general.priceTable.singleRoomColumn')}
+                              </th>
+                            </tr>
+                          </thead>
+                          <tbody className="bg-white/10 backdrop-blur-sm text-[0.7rem]">
+                            <tr>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">29 {language === 'es' ? 'días' : language === 'pt' ? 'dias' : language === 'ro' ? 'zile' : 'days'}</td>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">$3,700</td>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">$2,700</td>
+                            </tr>
+                            <tr>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">22 {language === 'es' ? 'días' : language === 'pt' ? 'dias' : language === 'ro' ? 'zile' : 'days'}</td>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">$3,000</td>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">$2,200</td>
+                            </tr>
+                            <tr>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">15 {language === 'es' ? 'días' : language === 'pt' ? 'dias' : language === 'ro' ? 'zile' : 'days'}</td>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">$2,100</td>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">$1,500</td>
+                            </tr>
+                            <tr>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">8 {language === 'es' ? 'días' : language === 'pt' ? 'dias' : language === 'ro' ? 'zile' : 'days'}</td>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">$1,100</td>
+                              <td className="border border-blue-300/30 p-3 text-blue-300 font-bold text-center">$800</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </TabsContent>
+                  </Tabs>
+                </div>
+              </div>
+            </TabsContent>}
+
+          {/* DOWNLOAD CALCULATOR Section */}
+          {mainTab === "download-calculator" && <TabsContent value="download-calculator">
+              {/* Excel Calculator Download Section */}
+              <div className="mt-12 p-8 rounded-xl bg-gradient-to-br from-fuchsia-800/20 via-purple-800/30 to-fuchsia-800/20 border-2 border-fuchsia-400/40 shadow-2xl backdrop-blur-sm">
+                <div className="text-center space-y-6">
+                  <p className="text-[0.875rem] font-bold tracking-wide text-white uppercase leading-relaxed">
+                    {t("ratesCalculator.excelCalculator.description")}
+                  </p>
+                  <Button 
+                    size="lg"
+                    className="bg-gradient-to-r from-fuchsia-600 to-purple-600 hover:from-fuchsia-500 hover:to-purple-500 text-white font-bold px-10 py-5 shadow-2xl hover:shadow-3xl transition-all duration-300 text-[0.875rem] uppercase tracking-wider rounded-xl border border-fuchsia-300/30 disabled:opacity-50 disabled:cursor-not-allowed"
+                    onClick={handleExcelDownload}
+                    disabled={isDownloading}
+                  >
+                    {isDownloading ? (
+                      <>
+                        <Loader2 className="mr-2 h-6 w-6 animate-spin" />
+                        Downloading...
+                      </>
+                    ) : (
+                      t("ratesCalculator.excelCalculator.buttonLabel")
+                    )}
+                  </Button>
+                </div>
+              </div>
+            </TabsContent>}
+        </Tabs>}
+    </div>;
+};

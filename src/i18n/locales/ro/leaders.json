@@ -1,0 +1,17 @@
+{
+  "title": "Liderii noștri",
+  "description": "Descoperă lideri și grupuri active la Hotel‑Living",
+  "seeOurLeaders": "Vezi liderii noștri →",
+  "labels": {
+    "affinity": "Afinitate",
+    "activities": "Activități",
+    "currentGroup": "Grup actual",
+    "packages": "Pachete disponibile",
+    "occupancy": "Ocupare",
+    "price": "Preț",
+    "book": "Rezervă"
+  },
+  "noPackages": "Nu există pachete disponibile acum",
+  "disclaimer": "Estos perfiles y fotos son de demostración / These profiles and photos are demo / Estes perfis e fotos são de demonstração / Aceste profiluri și fotografii sunt demo",
+  "notFound": "Liderul nu a fost găsit"
+}

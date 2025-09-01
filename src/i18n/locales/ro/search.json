@@ -1,0 +1,12 @@
+{
+  "highDemandCountry": "Cerere mare pentru {{country}}, dar momentan nu avem hoteluri disponibile.",
+  "highDemandSearch": "Cerere mare pentru această căutare, dar momentan nu avem hoteluri disponibile.",
+  "noResults": {
+    "withCountry": "Oportunitate mare!<br><br>Avem cerere mare pentru {{country}}, dar... încă nu am incorporat hoteluri acolo!<br><br>Dacă doriți, încă puteți face parte din expansiunea noastră!<br><br>Hotelurile din orașul sau regiunea dumneavoastră vă vor mulțumi!<br><br>💵 <a href=\"https://www.hotel-living.com/agentes\" target=\"_blank\">Deveniți Promotor Hotel-Living</a> (Obțineți beneficii lunare pasive excelente!)<br>🏆 <a href=\"https://www.hotel-living.com/ambassador\" target=\"_blank\">Deveniți Ambasador Hotel-Living</a>",
+    "generic": "Oportunitate mare!<br><br>Avem cerere mare pentru criteriile dumneavoastră de căutare, dar... încă nu am incorporat hoteluri acolo!<br><br>Dacă doriți, încă puteți face parte din expansiunea noastră!<br><br>Hotelurile din orașul sau regiunea dumneavoastră vă vor mulțumi!<br><br>💵 <a href=\"https://www.hotel-living.com/agentes\" target=\"_blank\">Deveniți Promotor Hotel-Living</a> (Obțineți beneficii lunare pasive excelente!)<br>🏆 <a href=\"https://www.hotel-living.com/ambassador\" target=\"_blank\">Deveniți Ambasador Hotel-Living</a>",
+    "promoterLink": "Promotor Hotel-Living local și câștigați beneficii lunare pasive",
+    "benefits": "",
+    "or": "sau deveniți un",
+    "ambassadorLink": "Ambasador Hotel-Living"
+  }
+}
